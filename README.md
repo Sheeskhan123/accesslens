@@ -1,4 +1,4 @@
-# AccessLens Studio V3.2.1
+# AccessLens Studio V3.3
 **Privacy-first accessibility inspection for web developers and students.**
 
 **Website:** https://sheeskhan123.github.io/accesslens/ (GitHub Pages deployment address).
@@ -6,7 +6,7 @@
 AccessLens helps developers locate likely accessibility barriers in local HTML, plan fixes, and compare revisions. No account, API key, backend, or uploaded source is required. It uses an inert HTML parser and provides practical candidate findings; it does not execute submitted HTML or claim WCAG certification.
 
 ## Design update
-V3.2 features a focus-reticle hero, dedicated mobile visual, a scroll progress meter, scroll-triggered entrances across the workspace, animated charts. Motion runs by default while honoring system reduced-motion preferences. All eleven prior tools and underlying audit checks are retained. New: Review Queue adds a twelfth workspace with a source-scoped prioritized action list, manual review/planning states, status and priority filters, progress counts, and CSV export. Reviewed does not mean resolved or WCAG compliant.
+V3.3 features a mobile-first animated HTML inspector with a bright travelling scan line, sequential focus highlights and layered moving panels. It appears above the hero copy on phones. It also includes stronger section and scroll-triggered entrances, a scroll progress meter and animated real audit charts. The hero is an illustration, not audit results. Motion runs by default while honoring system reduced-motion preferences. All eleven prior tools and underlying audit checks are retained. New: Review Queue adds a twelfth workspace with a source-scoped prioritized action list, manual review/planning states, status and priority filters, progress counts, and CSV export. Reviewed does not mean resolved or WCAG compliant.
 
 **Earlier V3.1 screenshots:** [Overview](overview.png) · [Audit dashboard](audit-dashboard.png)
 
@@ -17,7 +17,7 @@ V3.2 features a focus-reticle hero, dedicated mobile visual, a scroll progress m
 4. Explore batch audits (up to 10 pages), semantic inventory, accessible component builder, exact contrast and palette tests, manual keyboard checklist, local snapshots and reports.
 
 ## Source and development
-The root HTML is the self-contained deployed artifact. For editable modules, complete source, build configuration, tests, and licenses, download and extract [AccessLens-Source-V3.2.zip](AccessLens-Source-V3.2.zip). Readable mirrors of the core modules and stylesheet are also in the repository.
+The root HTML is the self-contained deployed artifact. For editable modules, complete source, build configuration, tests, and licenses, download and extract [AccessLens-Source-V3.3.zip](AccessLens-Source-V3.3.zip). Readable mirrors of the core modules and stylesheet are also in the repository.
 
 Inside the extracted `accesslens` folder, with Node.js 20+:
 
