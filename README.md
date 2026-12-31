@@ -1,4 +1,4 @@
-# AccessLens Studio V3.2
+# AccessLens Studio V3.2.1
 **Privacy-first accessibility inspection for web developers and students.**
 
 **Website:** https://sheeskhan123.github.io/accesslens/ (GitHub Pages deployment address).
@@ -6,7 +6,7 @@
 AccessLens helps developers locate likely accessibility barriers in local HTML, plan fixes, and compare revisions. No account, API key, backend, or uploaded source is required. It uses an inert HTML parser and provides practical candidate findings; it does not execute submitted HTML or claim WCAG certification.
 
 ## Design update
-V3.2 features a focus-reticle hero, dedicated mobile visual, a scroll progress meter, scroll-triggered entrances across the workspace, animated charts and a persistent pause-motion control which honors system preferences. The eleven tools and underlying audit checks are unchanged.
+V3.2 features a focus-reticle hero, dedicated mobile visual, a scroll progress meter, scroll-triggered entrances across the workspace, animated charts. Motion runs by default while honoring system reduced-motion preferences. All eleven prior tools and underlying audit checks are retained. New: Review Queue adds a twelfth workspace with a source-scoped prioritized action list, manual review/planning states, status and priority filters, progress counts, and CSV export. Reviewed does not mean resolved or WCAG compliant.
 
 **Earlier V3.1 screenshots:** [Overview](overview.png) · [Audit dashboard](audit-dashboard.png)
 
@@ -31,8 +31,8 @@ python -m http.server 8080
 Open http://localhost:8080 in a browser. To reproduce the standalone HTML, run `python scripts/build-offline.py` after building; the generated file appears in the parent directory. To run the Chromium browser suite, install Python Playwright and Chromium (`python -m pip install playwright`, `python -m playwright install chromium`) then `python tests/browser-v31.py` after building the standalone HTML.
 
 ## What is verified
-- 26 real static rule groups; 26 automated regression tests passed.
-- V3.1 desktop, mobile and offline Chromium verification passed. V3.2: all 26 Node regression tests passed again; full local Chromium suite could not be rerun because the binary was unavailable.
+- 26 real static rule groups; 29 automated regression tests passed.
+- V3.1 desktop, mobile and offline Chromium verification passed. V3.2: all 29 Node regression tests passed; full local Chromium suite could not be rerun because the binary was unavailable.
 - Inert parsing and private client-side source handling, actual candidate findings with line locations, report downloads, batch exports, explicit local snapshots and source-specific manual checklist.
 - Native label and focus candidate checks, including disabled fieldset and inert handling; certain browser accessibility-tree fixtures were independently checked.
 - Responsive dark/light theme and reduced-motion support.

@@ -112,3 +112,17 @@ html[data-theme=dark] .motion-toggle{background:#263e60;color:#e4edff;border-col
 html[data-motion=paused] *,html[data-motion=paused] *::before,html[data-motion=paused] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-motion=paused] .scroll-meter{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scroll-meter{display:none}}
+
+/* Source-scoped manual review queue: responsive, native status controls. */
+.triage-hint{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-top:18px}
+.triage-hint p{margin:6px 0 0;max-width:740px;font-size:13px;line-height:1.6}
+.triage-hint a{white-space:nowrap}
+.triage-top{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.triage-progress{border:1px solid var(--line);padding:14px;border-radius:12px;font-size:13px;color:var(--panel-text);margin-bottom:17px}
+.triage-progress .bar-track{height:9px}.triage-progress .bar-track i{transition:width .4s;animation:none;background:linear-gradient(90deg,#4870db,#6aaf7a)}
+.triage-filters{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.triage-filters label,.triage-state{font-size:12px;font-weight:700;display:grid;gap:6px}
+.triage-row{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:center;border-top:1px solid var(--line);padding:18px 0}
+.triage-row h3{font-size:16px;margin:8px 0 3px;overflow-wrap:anywhere}.triage-row p{font-size:13px;line-height:1.6;margin:8px 0 0}.triage-row small{color:var(--muted);font-size:12px}
+.triage-state select,.triage-filters select{width:100%;min-width:0}
+@media(max-width:760px){.triage-hint{align-items:start;flex-direction:column}.triage-row{grid-template-columns:1fr;gap:9px}.triage-state{max-width:100%}.triage-filters label{flex:1 1 160px}}

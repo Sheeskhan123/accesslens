@@ -1,19 +1,18 @@
+import {reviewStates,createReviewQueue,moveReview,reviewSummary,filterReview,reviewCSV} from './triage.mjs';
 import {audit,contrast,rgb,sample,LIMIT,compareAudits,palettePairs,batchAudit,buildComponent} from './audit.mjs';
 const $=id=>document.getElementById(id);const create=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};let latest=null,colors=null;
-// Decorative motion is opt-out and respects the operating-system preference.
+// Decorative motion respects the operating-system preference.
 const motionMedia=matchMedia('(prefers-reduced-motion: reduce)');
-let motionPaused=false;try{motionPaused=localStorage.getItem('accesslens-motion')==='paused'}catch{}
-function motionReduced(){return motionPaused||motionMedia.matches}
-function applyMotion(){document.documentElement.dataset.motion=motionReduced()?'paused':'active';const b=$('motion-toggle');b.textContent=motionMedia.matches?'Motion reduced':motionPaused?'Resume motion':'Pause motion';b.disabled=motionMedia.matches;b.setAttribute('aria-pressed',String(motionReduced()));b.title=motionMedia.matches?'Your system prefers reduced motion':'Toggle decorative motion';if(motionReduced()){document.querySelectorAll('.tilt,.hero-art').forEach(el=>{for(const key of ['--rx','--ry','--px','--py'])el.style.removeProperty(key)})}}
-$('motion-toggle').onclick=()=>{motionPaused=!motionPaused;try{localStorage.setItem('accesslens-motion',motionPaused?'paused':'active')}catch{}applyMotion()};
+function motionReduced(){return motionMedia.matches}
+function applyMotion(){document.documentElement.dataset.motion=motionReduced()?'paused':'active';if(motionReduced()){document.querySelectorAll('.tilt,.hero-art').forEach(el=>{for(const key of ['--rx','--ry','--px','--py'])el.style.removeProperty(key)})}}
 motionMedia.addEventListener('change',applyMotion);applyMotion();
-function route(){let page=location.hash.slice(1)||'overview';if(page==='workspace')page='audit';if(!['overview','audit','contrast','keyboard','report','method','compare','palette','fixes','history','batch','structure','components'].includes(page))page='audit';document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==page);document.querySelectorAll('.nav').forEach(el=>{el.classList.toggle('active',el.dataset.view===page);if(el.dataset.view===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});if(location.hash==='#workspace')setTimeout(()=>$('workspace').scrollIntoView({behavior:motionReduced()?'auto':'smooth'}),20);else window.scrollTo(0,0)}
+function route(){let page=location.hash.slice(1)||'overview';if(page==='workspace')page='audit';if(!['overview','audit','contrast','keyboard','report','method','compare','palette','fixes','history','batch','structure','components','triage'].includes(page))page='audit';document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==page);document.querySelectorAll('.nav').forEach(el=>{el.classList.toggle('active',el.dataset.view===page);if(el.dataset.view===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});if(location.hash==='#workspace')setTimeout(()=>$('workspace').scrollIntoView({behavior:motionReduced()?'auto':'smooth'}),20);else window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 const skipLink=document.querySelector('.skip');skipLink.addEventListener('click',e=>{e.preventDefault();$('main').focus({preventScroll:true});$('main').scrollIntoView({behavior:'instant',block:'start'})});
 function checklistInputs(){return [...document.querySelectorAll('#manual input')]}
 function resetChecklist(values=[]){checklistInputs().forEach((e,i)=>{e.checked=Boolean(values[i]);e.disabled=!latest})}
 resetChecklist();
-function updateSource(){ $('source-info').textContent=$('source').value.length.toLocaleString()+' characters · Local input';$('input-error').textContent='';if(latest){latest=null;$('results').hidden=true;renderKeyboard();renderDashboard();renderStructure();}resetChecklist();}
+function updateSource(){ $('source-info').textContent=$('source').value.length.toLocaleString()+' characters · Local input';$('input-error').textContent='';if(latest){latest=null;$('results').hidden=true;renderKeyboard();renderDashboard();renderStructure();resetTriage();}resetChecklist();}
 $('source').addEventListener('input',updateSource);
 $('sample').onclick=()=>{$('source').value=sample;updateSource();$('source').focus()};
 $('clear').onclick=()=>{$('source').value='';updateSource()};
@@ -21,7 +20,7 @@ $('file').onchange=async()=>{let f=$('file').files[0];if(f){try{if(f.size>LIMIT)
 document.querySelector('.upload').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
 let scanToken=0;function runScan(){const str=$('source').value;if(!str.trim()){$('input-error').textContent='Paste, upload or load the sample HTML first.';return}let token=++scanToken;$('run').disabled=true;$('scan-progress').hidden=false;$('scan-step').textContent='Parsing the source document';$('input-error').textContent='';let start=performance.now();setTimeout(()=>{if(token!==scanToken)return;try{if(str!==$('source').value)throw Error('Source changed. Run the audit again.');const result=audit(str);$('scan-step').textContent='Analyzing '+result.elements+' elements across '+result.checks+' rule groups';setTimeout(()=>{if(token!==scanToken)return;if(str!==$('source').value){$('input-error').textContent='Source changed. Run the audit again.';finish();return}latest=result;checklistInputs().forEach(e=>e.disabled=false);displayResult();finish();},motionReduced()?0:380)}catch(e){$('input-error').textContent=e.message;finish()}},motionReduced()?0:180)}
 function finish(){$('run').disabled=false;$('scan-progress').hidden=true}
-function displayResult(restored=false){$('results').hidden=false;$('scan-summary').textContent=(restored?'Saved snapshot · ':'')+latest.checks+' rule groups · '+latest.elements+' parsed elements · '+latest.findings.length+' findings and review signals';$('metrics').replaceChildren();for(const [key,label,num]of [['high','High priority',latest.counts.high],['moderate','Moderate',latest.counts.moderate],['review','Manual review',latest.counts.review],['total','Rule groups',latest.checks]]){const el=create('div',undefined,'metric '+key);el.append(create('b',num),create('small',label));$('metrics').append(el)}renderFindings();renderKeyboard();renderDashboard();renderCharts();renderFixes();renderStructure()}
+function displayResult(restored=false){$('results').hidden=false;$('scan-summary').textContent=(restored?'Saved snapshot · ':'')+latest.checks+' rule groups · '+latest.elements+' parsed elements · '+latest.findings.length+' findings and review signals';$('metrics').replaceChildren();for(const [key,label,num]of [['high','High priority',latest.counts.high],['moderate','Moderate',latest.counts.moderate],['review','Manual review',latest.counts.review],['total','Rule groups',latest.checks]]){const el=create('div',undefined,'metric '+key);el.append(create('b',num),create('small',label));$('metrics').append(el)}renderFindings();renderKeyboard();renderDashboard();renderCharts();renderFixes();renderStructure();resetTriage()}
 $('run').onclick=runScan;
 function renderFindings(){if(!latest)return;const filter=$('filter').value,q=$('query').value.toLowerCase();const list=latest.findings.filter(f=>(filter==='all'||filter===f.severity)&&[f.title,f.rule,f.fix,f.source].some(v=>v.toLowerCase().includes(q)));$('finding-list').replaceChildren();if(!list.length)$('finding-list').append(create('p','No matching findings. This does not establish compliance.','empty'));for(const f of list){const box=create('article',undefined,'finding'),left=create('div'),right=create('div');left.append(create('span',({high:'High priority',moderate:'Moderate',review:'Manual review'})[f.severity],'pill '+f.severity),create('span',f.line?'Line '+f.line:'Document level','line'));right.append(create('h3',f.title),create('code',f.source),create('p','Fix: '+f.fix));box.append(left,right);$('finding-list').append(box)}}
 $('filter').onchange=renderFindings;$('query').oninput=renderFindings;
@@ -116,3 +115,30 @@ let scrollPending=false;
 function drawScroll(){scrollPending=false;const h=document.documentElement.scrollHeight-innerHeight,w=h>0?Math.max(0,Math.min(1,scrollY/h)):0;document.querySelector('.scroll-meter').style.transform='scaleX('+w+')'}
 function requestScroll(){if(!scrollPending){scrollPending=true;requestAnimationFrame(drawScroll)}}
 window.addEventListener('scroll',requestScroll,{passive:true});window.addEventListener('resize',requestScroll);window.addEventListener('hashchange',requestScroll);requestScroll();
+
+// Review queue is scoped to an active audit and never overrides the detector.
+let reviewQueue=[];
+function resetTriage(){reviewQueue=createReviewQueue(latest);$('triage-severity').value='all';$('triage-status').value='all';renderTriage()}
+function refreshTriageStats(){
+ const s=reviewSummary(reviewQueue),summary=$('triage-metrics');summary.replaceChildren();
+ for(const [v,label,cls] of [[s.total,'Candidates','total'],[s.needsReview,'Needs review','high'],[s.planned,'Action planned','moderate'],[s.reviewed,'Reviewed','review']]){const m=create('div',undefined,'metric '+cls);m.append(create('b',v),create('small',label));summary.append(m)}
+ $('triage-summary').textContent=latest?s.reviewed+' of '+s.total+' candidates manually reviewed. '+s.planned+' action plans recorded.':'Run an HTML audit to get started.';
+ $('triage-bar').style.setProperty('--w',(s.total?s.reviewed/s.total*100:0)+'%');$('triage-export').disabled=!latest||!reviewQueue.length;
+}
+function renderTriage(){
+ refreshTriageStats();
+ const rows=filterReview(reviewQueue,$('triage-severity').value,$('triage-status').value),list=$('triage-list');list.replaceChildren();
+ if(!rows.length){list.append(create('p',latest?'No candidates match these filters. This does not establish compliance.':'No audit yet. Open the audit workspace.','empty'));return}
+ for(const row of rows){
+ const card=create('article',undefined,'triage-row'),col=create('div'),badge=create('span',({high:'High priority',moderate:'Moderate',review:'Manual review'})[row.severity]||row.severity,'pill '+row.severity);
+ col.append(badge,create('h3',row.title),create('small',row.line?'Line '+row.line:'Document level'),create('p',row.fix));
+ const label=create('label','Review state','triage-state'),select=create('select');
+ select.setAttribute('aria-label','Review state for candidate '+row.id+': '+row.title);
+ for(const state of reviewStates){const op=create('option',state);op.value=state;select.append(op)}select.value=row.status;
+ select.onchange=()=>{reviewQueue=moveReview(reviewQueue,row.id,select.value);if($('triage-status').value!=='all'){renderTriage();$('triage-status').focus()}else refreshTriageStats()};
+ label.append(select);card.append(col,label);list.append(card)
+ }
+}
+$('triage-severity').onchange=renderTriage;$('triage-status').onchange=renderTriage;
+$('triage-export').onclick=()=>{if(latest&&reviewQueue.length)blobDownload('accesslens-review-queue.csv',reviewCSV(reviewQueue),'text/csv;charset=utf-8')};
+renderTriage();
