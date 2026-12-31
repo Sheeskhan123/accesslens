@@ -1,12 +1,14 @@
-# AccessLens Studio V3.1
+# AccessLens Studio V3.2
 **Privacy-first accessibility inspection for web developers and students.**
 
 **Website:** https://sheeskhan123.github.io/accesslens/ (GitHub Pages deployment address).
 
 AccessLens helps developers locate likely accessibility barriers in local HTML, plan fixes, and compare revisions. No account, API key, backend, or uploaded source is required. It uses an inert HTML parser and provides practical candidate findings; it does not execute submitted HTML or claim WCAG certification.
 
-![AccessLens overview](overview.png)
-![Actual accessibility audit dashboard](audit-dashboard.png)
+## Design update
+V3.2 features a focus-reticle hero, dedicated mobile visual, a scroll progress meter, scroll-triggered entrances across the workspace, animated charts and a persistent pause-motion control which honors system preferences. The eleven tools and underlying audit checks are unchanged.
+
+**Earlier V3.1 screenshots:** [Overview](overview.png) · [Audit dashboard](audit-dashboard.png)
 
 ## Try it
 1. Open the website or download and double-click [index.html](index.html) in your browser for an offline experience.
@@ -15,7 +17,7 @@ AccessLens helps developers locate likely accessibility barriers in local HTML, 
 4. Explore batch audits (up to 10 pages), semantic inventory, accessible component builder, exact contrast and palette tests, manual keyboard checklist, local snapshots and reports.
 
 ## Source and development
-The root HTML is the self-contained deployed artifact. For editable modules, complete source, build configuration, tests, and licenses, download and extract [AccessLens-Source-V3.1.zip](AccessLens-Source-V3.1.zip). Readable mirrors of the core modules and stylesheet are also in the repository.
+The root HTML is the self-contained deployed artifact. For editable modules, complete source, build configuration, tests, and licenses, download and extract [AccessLens-Source-V3.2.zip](AccessLens-Source-V3.2.zip). Readable mirrors of the core modules and stylesheet are also in the repository.
 
 Inside the extracted `accesslens` folder, with Node.js 20+:
 
@@ -30,7 +32,7 @@ Open http://localhost:8080 in a browser. To reproduce the standalone HTML, run `
 
 ## What is verified
 - 26 real static rule groups; 26 automated regression tests passed.
-- Desktop, mobile and offline Chromium verification passed.
+- V3.1 desktop, mobile and offline Chromium verification passed. V3.2: all 26 Node regression tests passed again; full local Chromium suite could not be rerun because the binary was unavailable.
 - Inert parsing and private client-side source handling, actual candidate findings with line locations, report downloads, batch exports, explicit local snapshots and source-specific manual checklist.
 - Native label and focus candidate checks, including disabled fieldset and inert handling; certain browser accessibility-tree fixtures were independently checked.
 - Responsive dark/light theme and reduced-motion support.

@@ -1,1 +1,3 @@
+V3.2: all 26 Node regression tests passed; standalone built using the CSP SHA-256 hash. See below for prior V3.1 verification. Browser suite could not be rerun locally because Chromium was unavailable.
+
 26/26 Node tests passed. Full real Chromium PC/mobile/offline browser workflow passed, plus independent Chromium accessibility tree fixture, unlabeled select/hidden icon detection, labeled input map, inherited disabled and inert exclusion, skip-main focus and workspace preservation, checklist cleared on source switch and exported correctly, saved snapshot checklist recovery. Static source heuristic only; no rendered DOM/CSS accessibility certification.
