@@ -1,4 +1,37 @@
-V3.3: 29/29 Node tests passed again; browser bundle built successfully. Motion styling changed without new audit claims.
-V3.2.1: all 29 Node regression tests passed (including three review-queue tests); standalone built using the CSP SHA-256 hash. See below for prior V3.1 verification. Browser suite could not be rerun locally because Chromium was unavailable.
-
-26/26 Node tests passed. Full real Chromium PC/mobile/offline browser workflow passed, plus independent Chromium accessibility tree fixture, unlabeled select/hidden icon detection, labeled input map, inherited disabled and inert exclusion, skip-main focus and workspace preservation, checklist cleared on source switch and exported correctly, saved snapshot checklist recovery. Static source heuristic only; no rendered DOM/CSS accessibility certification.
+✔ sample yields 26 checks and expected rule categories (20.617333ms)
+✔ well-labeled document has no candidates (4.206371ms)
+✔ wrapped label, explicit refs and aria-label (1.465693ms)
+✔ empty alt needs review, missing alt is high (6.537452ms)
+✔ broken aria refs and duplicate ids have context (2.016736ms)
+✔ focus sequence: positive order first, hidden excluded (7.649912ms)
+✔ HTML source comes with line location (4.9868ms)
+✔ scripts never executed or rendered (1.219772ms)
+✔ black white 21:1, equal 1:1 (17.682621ms)
+✔ standard 777 on white below normal AA (0.301915ms)
+✔ case insensitive hex and symmetric pair (0.188615ms)
+✔ invalid hex is rejected (0.31795ms)
+✔ input size limit (0.090417ms)
+✔ new rules flag real candidate defects (7.589971ms)
+✔ comparison matches repeated identical findings as multiset (4.526875ms)
+✔ palette pairs calculate all unordered pairs accurately (0.401065ms)
+✔ semantic inventory reflects source headings, landmarks and links (1.824124ms)
+✔ six new checks detect static candidates (3.636941ms)
+✔ batch audit reports real document summaries independently (1.570431ms)
+✔ component generator escapes malicious text, creates accessible native labels (4.600226ms)
+✔ unnamed select, textarea, and hidden icon action are reported (1.401897ms)
+✔ explicit and wrapping labels appear in focus map, option text does not replace label (3.495438ms)
+✔ directly referenced hidden label works; hidden descendants not used as visible text (2.185801ms)
+✔ fieldset disabled and inert excluded, first legend exception retained, aria-hidden focus exposed as a risk (5.057437ms)
+✔ image submit with value but missing text alternative is flagged (0.645916ms)
+✔ invalid tabindex does not override native focus (0.515208ms)
+✔ review queue uses true audit findings and sorts by priority (61.376485ms)
+✔ manual state changes are scoped, immutable and filterable (31.937777ms)
+✔ queue CSV contains actual states and escapes formulas and delimiters (3.991688ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 859.632929

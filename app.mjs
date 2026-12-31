@@ -18,7 +18,8 @@ $('sample').onclick=()=>{$('source').value=sample;updateSource();$('source').foc
 $('clear').onclick=()=>{$('source').value='';updateSource()};
 $('file').onchange=async()=>{let f=$('file').files[0];if(f){try{if(f.size>LIMIT)throw Error('File is over the 1 MB limit.');$('source').value=await f.text();updateSource()}catch(e){$('input-error').textContent=e.message}}$('file').value=''};
 document.querySelector('.upload').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
-let scanToken=0;function runScan(){const str=$('source').value;if(!str.trim()){$('input-error').textContent='Paste, upload or load the sample HTML first.';return}let token=++scanToken;$('run').disabled=true;$('scan-progress').hidden=false;$('scan-step').textContent='Parsing the source document';$('input-error').textContent='';let start=performance.now();setTimeout(()=>{if(token!==scanToken)return;try{if(str!==$('source').value)throw Error('Source changed. Run the audit again.');const result=audit(str);$('scan-step').textContent='Analyzing '+result.elements+' elements across '+result.checks+' rule groups';setTimeout(()=>{if(token!==scanToken)return;if(str!==$('source').value){$('input-error').textContent='Source changed. Run the audit again.';finish();return}latest=result;checklistInputs().forEach(e=>e.disabled=false);displayResult();finish();},motionReduced()?0:380)}catch(e){$('input-error').textContent=e.message;finish()}},motionReduced()?0:180)}
+let scanToken=0;function runScan(){const str=$('source').value;if(!str.trim()){$('input-error').textContent='Paste, upload or load the sample HTML first.';return}let token=++scanToken;$('run').disabled=true;$('scan-progress').hidden=false;$('scan-step').textContent='Parsing the source document';$('input-error').textContent='';requestAnimationFrame(()=>{if(token!==scanToken)return;try{if(str!==$('source').value)throw Error('Source changed. Run the audit again.');latest=audit(str);checklistInputs().forEach(e=>e.disabled=false);displayResult()}catch(e){$('input-error').textContent=e.message}finally{finish()}})}
+
 function finish(){$('run').disabled=false;$('scan-progress').hidden=true}
 function displayResult(restored=false){$('results').hidden=false;$('results').classList.remove('result-arrive');if(!motionReduced())requestAnimationFrame(()=>$('results').classList.add('result-arrive'));$('scan-summary').textContent=(restored?'Saved snapshot · ':'')+latest.checks+' rule groups · '+latest.elements+' parsed elements · '+latest.findings.length+' findings and review signals';$('metrics').replaceChildren();for(const [key,label,num]of [['high','High priority',latest.counts.high],['moderate','Moderate',latest.counts.moderate],['review','Manual review',latest.counts.review],['total','Rule groups',latest.checks]]){const el=create('div',undefined,'metric '+key);el.append(create('b',num),create('small',label));$('metrics').append(el)}renderFindings();renderKeyboard();renderDashboard();renderCharts();renderFixes();renderStructure();resetTriage()}
 $('run').onclick=runScan;
@@ -134,8 +135,8 @@ function renderTriage(){
  col.append(badge,create('h3',row.title),create('small',row.line?'Line '+row.line:'Document level'),create('p',row.fix));
  const label=create('label','Review state','triage-state'),select=create('select');
  select.setAttribute('aria-label','Review state for candidate '+row.id+': '+row.title);
- for(const state of reviewStates){const op=create('option',state);op.value=state;select.append(op)}select.value=row.status;
- select.onchange=()=>{reviewQueue=moveReview(reviewQueue,row.id,select.value);if($('triage-status').value!=='all'){renderTriage();$('triage-status').focus()}else refreshTriageStats()};
+ for(const state of reviewStates){const op=create('option',state);op.value=state;select.append(op)}select.value=row.status;card.dataset.state=row.status;
+ select.onchange=()=>{card.dataset.state=select.value;reviewQueue=moveReview(reviewQueue,row.id,select.value);if($('triage-status').value!=='all'){renderTriage();$('triage-status').focus()}else refreshTriageStats()};
  label.append(select);card.append(col,label);list.append(card)
  }
 }
